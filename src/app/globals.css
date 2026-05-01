@@ -1,49 +1,101 @@
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary-purple: #6a0dad;
+  --dark-purple: #4b0082;
+  --glass-white: rgba(255, 255, 255, 0.8);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+#hero-bg-image {
+  background-image: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)), url('/hero-bg.png');
+  background-size: cover;
+  background-position: center;
+  min-height: 90vh; /* Reduced slightly for better scroll flow */
+}
+
+/* Typography Enhancements */
+h1 {
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+h4 {
+  font-weight: 400;
+  max-width: 500px;
+}
+
+/* Button Refinement */
+.btn-custom {
+  background-color: var(--primary-purple);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 12px 35px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(106, 13, 173, 0.3);
+}
+
+.btn-custom:hover {
+  background-color: var(--dark-purple);
+  transform: translateY(-3px); /* Lifts up on hover */
+  box-shadow: 0 6px 20px rgba(106, 13, 173, 0.4);
+  color: white;
+}
+
+/* Responsive Image */
+.hero-image {
+  max-height: 500px;
+  filter: drop-shadow(0 10px 20px rgba(0,0,0,0.1));
+}
+
+/* Mobile Tweaks */
+@media (max-width: 991px) {
+  #hero-bg-image {
+    text-align: center;
+    padding-top: 50px;
+  }
+  h4 {
+    margin: 0 auto 1.5rem;
   }
 }
 
-html {
-  height: 100%;
+
+/* nav styles */
+
+.nav-item-dropdown {
+    position: relative;
+    cursor: pointer;
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+.custom-dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: white;
+    min-width: 160px;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.1);
+    list-style: none;
+    padding: 10px 0;
+    margin-top: 10px;
+    border-radius: 8px;
+    display: none;
+    z-index: 1000;
 }
 
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+.custom-dropdown-menu li a {
+    padding: 8px 20px;
+    display: block;
+    text-decoration: none;
+    color: #333;
+    font-size: 14px;
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
+.custom-dropdown-menu li a:hover {
+    background-color: #f8f9fa;
+    color: #0d6efd;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
-  }
+.nav-item-dropdown:hover .custom-dropdown-menu {
+    display: block;
 }
